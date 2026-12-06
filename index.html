@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DÉCIDE. - Vote et décide</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #10131c;
+      color: white;
+      text-align: center;
+    }
+    header {
+      padding: 25px;
+      border-bottom: 1px solid #292e3c;
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+    .hero { padding: 65px 20px 30px; }
+    h1 { font-size: 45px; margin-bottom: 12px; }
+    .accent { color: #55e6a5; }
+    p { color: #aab1c0; }
+    .panel {
+      background: #1b2030;
+      max-width: 500px;
+      margin: 25px auto;
+      padding: 28px;
+      border-radius: 18px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 9px;
+      border: 1px solid #41495c;
+      background: #10131c;
+      color: white;
+      margin: 12px 0;
+      font-size: 16px;
+    }
+    button {
+      background: #55e6a5;
+      color: #10131c;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 9px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .choice {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      background: #292f40;
+      color: white;
+    }
+    .choice:hover { background: #3a4359; }
+    #result { margin-top: 20px; color: #55e6a5; }
+    footer { padding: 35px; color: #737d90; }
+  </style>
+</head>
+<body>
+  <header>DÉCIDE<span class="accent">.</span></header>
+
+  <section class="hero">
+    <h1>À toi de <span class="accent">décider.</span></h1>
+    <p>Pose une question. Propose des choix. Laisse les gens voter.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Créer un vote</h2>
+    <input id="question" placeholder="Quelle est ta question ?">
+    <input id="option1" placeholder="Premier choix">
+    <input id="option2" placeholder="Deuxième choix">
+    <button onclick="createVote()">Créer mon vote</button>
+    <div id="vote"></div>
+    <div id="result"></div>
+  </section>
+
+  <footer>© 2026 DÉCIDE. — Tous les choix comptent.</footer>
+
+  <script>
+    function createVote() {
+      const q = document.getElementById('question').value.trim();
+      const a = document.getElementById('option1').value.trim();
+      const b = document.getElementById('option2').value.trim();
+
+      if (!q || !a || !b) {
+        alert("Remplis les trois champs !");
+        return;
+      }
+
+      document.getElementById('result').textContent = "";
+      document.getElementById('vote').innerHTML = `
+        <h3>${escapeHTML(q)}</h3>
+        <button class="choice" onclick="vote('${encodeURIComponent(a)}')">${escapeHTML(a)}</button>
+        <button class="choice" onclick="vote('${encodeURIComponent(b)}')">${escapeHTML(b)}</button>
+      `;
+    }
+
+    function escapeHTML(value) {
+      return value.replace(/[&<>"']/g, c => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;',
+        '"':'&quot;', "'":'&#39;'
+      })[c]);
+    }
+
+    function vote(choice) {
+      document.getElementById('result').textContent =
+        "Tu as voté pour : " + decodeURIComponent(choice) + " !";
+    }
+  </script>
+</body>
+</html>
